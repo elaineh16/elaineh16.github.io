@@ -191,22 +191,6 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/elaineh16/BigRedHack25",
   },
   {
-    id: "trading",
-    kind: "project",
-    icon: "chart",
-    name: "Algorithmic Trading System",
-    type: "Side project · Quant",
-    period: "",
-    cats: ["swe"],
-    desc: "A trading system that backtests strategies and streams live strategy signals and portfolio updates.",
-    bullets: [
-      "Cached portfolio state in Redis and streamed strategy signals and portfolio updates over WebSockets.",
-      "Backtested market-making and momentum strategies to compare their performance.",
-    ],
-    stack: "Python · Redis · WebSockets",
-    result: "Live signals over WebSockets",
-  },
-  {
     id: "asset",
     kind: "project",
     icon: "redstone",
@@ -230,7 +214,7 @@ export const EXPERIENCE_ORDER = ["finmd", "rag", "makeaplay", "combopt", "chess"
 export const PROJECT_GROUPS: { label: string; ids: string[] }[] = [
   { label: "Experience", ids: ["finmd", "rag", "makeaplay"] },
   { label: "Research", ids: ["combopt", "chess"] },
-  { label: "Projects", ids: ["trading", "navidate", "bear", "asset"] },
+  { label: "Projects", ids: ["navidate", "bear", "asset"] },
 ]
 
 export const QUICK_PROJECTS = [
