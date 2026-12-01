@@ -50,7 +50,6 @@ function Job({ p }: { p: Project }) {
           {research ? `${p.role}, ${ORG[p.id] ?? p.org}` : p.role?.replace(" (remote)", "")}, {p.period}
         </p>
         <p className={s.what}>{p.bullets[0] ?? p.desc}</p>
-        {p.result ? <p className={s.win}>↳ {p.result}</p> : null}
       </div>
     </li>
   )
@@ -67,13 +66,46 @@ function Card({ p }: { p: Project }) {
         </div>
       </div>
       <p className={s.what}>{p.desc}</p>
-      {p.result ? <p className={s.win}>↳ {p.result}</p> : null}
       <div className={s.cardFoot}>
         <span className={s.tags}>{tags(p)}</span>
         <span className={s.cardLinks}>
           {p.link ? (
             <a href={p.link} target={p.link.startsWith("/") ? undefined : "_blank"} rel="noreferrer">
               {p.link.startsWith("/") ? "Play" : "Live"} ↗
+            </a>
+          ) : null}
+          {p.github ? (
+            <a href={p.github} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+          ) : null}
+        </span>
+      </div>
+    </article>
+  )
+}
+
+// Hackathon builds: a compact two-column grid. Each card leads with the event; winners get a gold ribbon and a full row.
+function Hack({ p }: { p: Project }) {
+  return (
+    <article className={`${s.hack} ${p.badge ? s.hackWin : ""}`} data-reveal="">
+      <p className={s.event}>{p.period}</p>
+      {p.badge ? (
+        <p className={s.ribbon}>
+          <PixelIcon name="medal" size={18} /> {p.badge}
+        </p>
+      ) : null}
+      <div className={s.cardHead}>
+        <Slot icon={p.icon} size={24} />
+        <h3>{p.name}</h3>
+      </div>
+      <p className={s.what}>{p.desc}</p>
+      <div className={s.cardFoot}>
+        <span className={s.tags}>{tags(p)}</span>
+        <span className={s.cardLinks}>
+          {p.link ? (
+            <a href={p.link} target="_blank" rel="noreferrer">
+              Live ↗
             </a>
           ) : null}
           {p.github ? (
@@ -115,6 +147,7 @@ export function SimpleSite() {
               <a href="#about">About</a>
               <a href="#experience">Experience</a>
               <a href="#projects">Projects</a>
+              <a href="#hackathons">Hackathons</a>
               <a href="#life">Life</a>
               <a href={RESUME_URL} target="_blank" rel="noreferrer">
                 Résumé ↗
@@ -140,7 +173,6 @@ export function SimpleSite() {
                 <i style={{ background: "#5b3cc4" }} />
                 Anote AI
               </span>
-              <span className={s.sub}>↳ Showed ROUGE-L understated numeric accuracy 10–16× on FinanceBench</span>
             </li>
             <li>
               Software engineer intern at{" "}
@@ -148,7 +180,6 @@ export function SimpleSite() {
                 <i style={{ background: "#2457c5" }} />
                 FinMD
               </span>
-              <span className={s.sub}>↳ Shipped analytics to production and cut p50 latency 60%</span>
             </li>
             <li>Researching how LLMs can help mixed-integer solvers at Cornell</li>
             <li>
@@ -189,6 +220,16 @@ export function SimpleSite() {
           <div className={s.cards}>
             {group("Projects").map((p) => (
               <Card key={p.id} p={p} />
+            ))}
+          </div>
+        </section>
+
+        <section id="hackathons" className={s.section}>
+          <h2 data-reveal="">Hackathons</h2>
+          <p className={s.lede} data-reveal="">Built in a weekend (or less)</p>
+          <div className={s.hacks}>
+            {group("Hackathons").map((p) => (
+              <Hack key={p.id} p={p} />
             ))}
           </div>
         </section>

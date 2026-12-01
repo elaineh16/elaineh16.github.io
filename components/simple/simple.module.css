@@ -130,6 +130,19 @@
 .tags { font-size: 12.5px; color: var(--muted); }
 .cardLinks { display: flex; gap: 14px; font-size: 14px; }
 
+/* Hackathons: two-column grid; winners take a full row with a gold ribbon. */
+.hacks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hack { display: flex; flex-direction: column; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; transition: border-color .15s; }
+/* An odd card left alone on the last row stretches across instead of sitting half-empty. */
+.hackWin ~ .hack:last-child:nth-child(even) { grid-column: 1 / -1; }
+.hack:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.hack .cardFoot { margin-top: auto; padding-top: 12px; }
+.hack h3 { margin: 0; font-size: 17px; font-weight: 500; color: var(--strong); }
+.hackWin { grid-column: 1 / -1; border-color: color-mix(in srgb, #d4a017 45%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, #fbe7a1 22%, var(--surface)), color-mix(in srgb, var(--surface) 92%, transparent) 60%); }
+.event { margin: 0 0 10px; align-self: flex-start; padding: 2px 8px; font-family: "Monocraft", ui-monospace, monospace; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
+.ribbon { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: -4px 0 12px; padding: 3px 10px 3px 6px; font-size: 13px; font-weight: 600; color: #6b4a00; background: #fde68a; border: 2px solid #111; box-shadow: inset -2px -2px 0 #d4a017, inset 2px 2px 0 #fff4c2; }
+.ribbon canvas { display: block; image-rendering: pixelated; }
+
 /* Life: polaroid strip */
 .photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 26px 0 8px; }
 .snap { margin: 0; padding: 7px 7px 10px; background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.08); transition: rotate .25s, translate .25s; }
@@ -162,6 +175,7 @@
   .backdrop::before { background-position: 72% 40%; }
 }
 @media (max-width: 600px) {
+  .hacks { grid-template-columns: minmax(0, 1fr); }
   .controls { top: 14px; right: 12px; }
   .hotbar .slot { width: 46px; height: 46px; }
   .hero { flex-direction: column; align-items: flex-start; gap: 26px; padding: 48px 0 28px; }
