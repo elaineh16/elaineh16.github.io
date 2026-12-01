@@ -257,9 +257,26 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/elaineh16/somaproject",
   },
   {
+    id: "readroom",
+    kind: "project",
+    icon: "epee",
+    name: "Fencing Reading Room",
+    type: "Side project",
+    period: "2026",
+    cats: ["swe", "ai"],
+    desc: "A browser épée training tool: map real scouted opponents into decision trees and get your answers graded before you ever step on the strip.",
+    bullets: [
+      "For each opponent you build a tree: what they do and how often, how you answer, and the result.",
+      "A Check button grades your answer from your own bout history against that fencer, or textbook outcomes otherwise, and shows how it holds up against their other actions.",
+      "Opened as a Claude artifact, Claude writes the coach's explanations; a side-view épée bout game against an AI opponent is next to it.",
+    ],
+    stack: "HTML · JavaScript · Claude",
+    github: "https://github.com/elaineh16/fencing-simulator",
+  },
+  {
     id: "asset",
     kind: "project",
-    icon: "redstone",
+    icon: "brush",
     name: "AI Asset Generation Platform",
     type: "Full-stack build",
     period: "",
@@ -280,7 +297,7 @@ export const EXPERIENCE_ORDER = ["finmd", "rag", "makeaplay", "combopt", "chess"
 export const PROJECT_GROUPS: { label: string; ids: string[] }[] = [
   { label: "Experience", ids: ["finmd", "rag", "makeaplay"] },
   { label: "Research", ids: ["combopt", "chess"] },
-  { label: "Projects", ids: ["asset"] },
+  { label: "Projects", ids: ["readroom", "asset"] },
   { label: "Hackathons", ids: ["bear", "navidate", "remy", "relay", "futuremirror", "cashew"] },
 ]
 

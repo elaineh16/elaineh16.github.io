@@ -4,7 +4,7 @@
 export type IconName =
   | "laptop" | "knight" | "redstone" | "disc" | "book" | "openbook" | "chart" | "epee" | "coffee" | "passport"
   | "medal" | "paper" | "mail" | "stone" | "sign" | "map" | "camera" | "cards"
-  | "cod" | "salmon" | "matcha" | "banana" | "nametag" | "banner" | "chip" | "compass" | "stew" | "violin" | "boot" | "disc2" | "maple" | "goldepee" | "puffer" | "hat" | "ramen" | "git" | "heart" | "cookie" | "blackcoffee"
+  | "cod" | "salmon" | "matcha" | "banana" | "nametag" | "banner" | "chip" | "compass" | "stew" | "violin" | "boot" | "disc2" | "maple" | "goldepee" | "puffer" | "hat" | "ramen" | "git" | "heart" | "cookie" | "blackcoffee" | "brush"
 
 type PixelMap = [rows: string[], palette: Record<string, string>]
 
@@ -16,6 +16,7 @@ export const ICONS: Record<IconName, PixelMap> = {
   openbook: [["..........", ".PPP..PPP.", "PlllPPlllP", "PPPPpPPPPP", "PlllpPlllP", "PPPPpPPPPP", "PlllpPlllP", "PPPPpPPPPP", "BBBBbBBBBB", ".BBB..BBB."], { B: "#7a4a2a", b: "#5a3318", P: "#F5E9D4", p: "#d9c8a8", l: "#8b8b8b" }],
   book: [["..........", ".BBBBBBBB.", ".BbPPPPPB.", ".BbPPPPPB.", ".BbPllPPB.", ".BbPPPPPB.", ".BbPllPPB.", ".BbPPPPPB.", ".BBBBBBBB.", ".........."], { B: "#7a4a2a", b: "#5a3318", P: "#F5E9D4", l: "#8b8b8b" }],
   chart: [["..........", "........Y.", ".......YY.", "......Y...", "..Y..Y....", ".Y.YY.....", "Y.........", "GGGGGGGGGG", "G.G.G.G.G.", ".........."], { Y: "#f2c94c", G: "#4f7342" }],
+  brush: [["........P.", ".......PPp", "......PPPP", ".....FFPP.", "....FFF...", "...HHF....", "..HHH.....", ".HHH......", "HHh.......", "h........."], { P: "#e0574f", p: "#f7a8a1", F: "#c0c6cc", H: "#a0663a", h: "#6b3e22" }],
   epee: [[".........S", "........S.", ".......S..", "......S...", ".....S....", "..ggS.....", "..gGg.....", ".H.gg.....", "H.........", ".........."], { S: "#e8edf3", G: "#b5862a", g: "#d6a531", H: "#4a2f1f" }],
   coffee: [["..........", "...w.w....", "....w.w...", ".CCCCCC...", ".CBBBBCCC.", ".CBBBBC.C.", ".CBBBBCCC.", ".CBBBBC...", "..CCCC....", ".........."], { C: "#c9b48a", B: "#6b3e22", w: "#b0b0b0" }],
   passport: [["..........", "..NNNNNN..", "..NNNNNN..", "..NNYYNN..", "..NYNNYN..", "..NNYYNN..", "..NNNNNN..", "..NYYYYN..", "..NNNNNN..", ".........."], { N: "#2d3f6b", Y: "#f2c94c" }],
